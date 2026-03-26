@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Super Sekundomer</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255,255,255,0.05);
+      padding: 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    }
+
+    #time {
+      font-size: 50px;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+    }
+
+    .ms {
+      font-size: 25px;
+      color: #00eaff;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin: 8px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .start { background: #00c853; color: white; }
+    .stop { background: #d50000; color: white; }
+    .reset { background: #2962ff; color: white; }
+
+    button:hover {
+      transform: scale(1.1);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>⏱ Super Sekundomer</h1>
+  <div id="time">00:00:00 <span class="ms">.000</span></div>
+
+  <button class="start" onclick="start()">Start</button>
+  <button class="stop" onclick="stop()">Stop</button>
+  <button class="reset" onclick="reset()">Reset</button>
+</div>
+
+<script>
+  let startTime = 0;
+  let elapsed = 0;
+  let timer = null;
+
+  function formatTime(ms) {
+    let totalSeconds = Math.floor(ms / 1000);
+    let hours = Math.floor(totalSeconds / 3600);
+    let minutes = Math.floor((totalSeconds % 3600) / 60);
+    let seconds = totalSeconds % 60;
+    let milliseconds = ms % 1000;
+
+    return (
+      (hours < 10 ? '0' : '') + hours + ':' +
+      (minutes < 10 ? '0' : '') + minutes + ':' +
+      (seconds < 10 ? '0' : '') + seconds +
+      ' <span class="ms">.' + milliseconds.toString().padStart(3, '0') + '</span>'
+    );
+  }
+
+  function update() {
+    elapsed = Date.now() - startTime;
+    document.getElementById('time').innerHTML = formatTime(elapsed);
+  }
+
+  function start() {
+    if (!timer) {
+      startTime = Date.now() - elapsed;
+      timer = setInterval(update, 10);
+    }
+  }
+
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+  }
+
+  function reset() {
+    stop();
+    elapsed = 0;
+    document.getElementById('time').innerHTML = '00:00:00 <span class="ms">.000</span>';
+  }
+</script>
+
+</body>
+</html>
